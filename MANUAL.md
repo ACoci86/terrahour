@@ -110,6 +110,9 @@ of them. Linux and macOS. On Windows, use WSL to get the full app: installed dir
 Windows, the full-screen view does not start, but the commands that print and exit work
 (`--line`, `--json`, `--once`, `--tmux`).
 
+**With Homebrew** (macOS, or Linux with Homebrew): `brew install terrahour`, and later
+`brew upgrade terrahour`. Homebrew brings its own Python.
+
 **Ready-made executable, no Python.** Every [release](https://github.com/ACoci86/terrahour/releases)
 has one for Linux (x86_64, ARM64) and macOS (Apple Silicon, Intel), with a checksum file next
 to it. Download, then:
@@ -153,9 +156,9 @@ open a new terminal.
 pipx upgrade terrahour
 ```
 
-With pip: `pip install --upgrade terrahour` in the same environment. In a clone: `git pull`.
-With an executable: download the new one. `terrahour --version` tells you which version you
-have.
+With Homebrew: `brew upgrade terrahour`. With pip: `pip install --upgrade terrahour` in the
+same environment. In a clone: `git pull`. With an executable: download the new one.
+`terrahour --version` tells you which version you have.
 
 ## <img src="docs/icons/network.png" width="16" height="16" alt=""> Network
 

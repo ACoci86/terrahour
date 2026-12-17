@@ -22,9 +22,11 @@ pipx install terrahour
 ```
 
 Then type `terrahour`. If you don't have pipx, install it first with `sudo apt install pipx`
-(Debian, Ubuntu) or `brew install pipx` (macOS). No Python at all? Download the ready-made
-file for your system from the [releases page](https://github.com/ACoci86/terrahour/releases)
-instead.
+(Debian, Ubuntu). No Python at all? Download the ready-made file for your system from the
+[releases page](https://github.com/ACoci86/terrahour/releases) instead.
+
+On a Mac with [Homebrew](https://brew.sh), `brew install terrahour` is the quickest way. It
+works with Homebrew on Linux too.
 
 Using [uv](https://docs.astral.sh/uv/)? Run `uvx terrahour` to try it without installing,
 or `uv tool install terrahour` to keep it.
