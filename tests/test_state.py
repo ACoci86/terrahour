@@ -1,6 +1,8 @@
 import json
 import os
 
+import pytest
+
 from terrahour.places import City
 from terrahour.state import config_path, load_config, state_from_config
 from terrahour.themes import C, apply_theme
@@ -52,14 +54,26 @@ def test_session_only_state_is_not_saved():
     assert not os.path.exists(config_path())
 
 
-def test_broken_config_falls_back_to_defaults():
+@pytest.mark.parametrize("contents", ["{not json", "null", "[]", "5", "true", '"text"'])
+def test_broken_config_falls_back_to_defaults(contents):
     p = config_path()
     os.makedirs(os.path.dirname(p))
     with open(p, "w") as f:
-        f.write("{not json")
-    assert load_config() == {}
+        f.write(contents)
     st = state_from_config()
+    assert load_config() == {}
     assert len(st.cities) == 9
+
+
+@pytest.mark.parametrize("alerts", [None, 5, False, "text", {"kind": "open"}])
+def test_non_list_alerts_preserve_other_settings(alerts):
+    p = config_path()
+    os.makedirs(os.path.dirname(p))
+    with open(p, "w") as f:
+        json.dump({"alerts": alerts, "h12": True, "work": [8, 18]}, f)
+    st = state_from_config()
+    assert st.alerts == []
+    assert st.h12 and st.work == (8, 18)
 
 
 def test_bad_values_in_config_are_ignored():
