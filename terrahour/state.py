@@ -22,7 +22,8 @@ def config_path():
 def load_config():
     try:
         with open(config_path(), encoding="utf-8") as f:
-            return json.load(f)
+            cfg = json.load(f)
+        return cfg if isinstance(cfg, dict) else {}
     except Exception:
         return {}
 
@@ -181,7 +182,9 @@ def state_from_config():
         st.night_shade = 0.0
     st.weather = cfg.get("weather", "off") if cfg.get("weather") in ("off", "c", "f") else "off"
     st.labels = cfg.get("labels") if cfg.get("labels") in ("zone", "time") else "zone"
-    st.alerts = [a for a in cfg.get("alerts", []) if _alert_ok(a)]
+    alerts = cfg.get("alerts")
+    if isinstance(alerts, list):
+        st.alerts = [a for a in alerts if _alert_ok(a)]
     return st
 
 
